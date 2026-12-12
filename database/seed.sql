@@ -213,3 +213,267 @@ SELECT id,
         WHEN 'Cucharas' THEN 20
     END
 FROM insumos;
+
+-- =========================================
+-- 6. RECETAS INICIALES
+-- =========================================
+
+-- COPA ROSINELDA
+INSERT OR IGNORE INTO recetas (producto_id, insumo_id, cantidad)
+SELECT p.id, i.id, 0.20 FROM productos p, insumos i
+WHERE p.nombre = 'Copa Rosinelda' AND i.nombre = 'Helado';
+
+INSERT OR IGNORE INTO recetas (producto_id, insumo_id, cantidad)
+SELECT p.id, i.id, 0.05 FROM productos p, insumos i
+WHERE p.nombre = 'Copa Rosinelda' AND i.nombre = 'Crema de leche';
+
+INSERT OR IGNORE INTO recetas (producto_id, insumo_id, cantidad)
+SELECT p.id, i.id, 0.05 FROM productos p, insumos i
+WHERE p.nombre = 'Copa Rosinelda' AND i.nombre = 'Fresas';
+
+INSERT OR IGNORE INTO recetas (producto_id, insumo_id, cantidad)
+SELECT p.id, i.id, 0.02 FROM productos p, insumos i
+WHERE p.nombre = 'Copa Rosinelda' AND i.nombre = 'Chocolate';
+
+-- COPA TROPICAL
+INSERT OR IGNORE INTO recetas (producto_id, insumo_id, cantidad)
+SELECT p.id, i.id, 0.20 FROM productos p, insumos i
+WHERE p.nombre = 'Copa Tropical' AND i.nombre = 'Helado';
+
+INSERT OR IGNORE INTO recetas (producto_id, insumo_id, cantidad)
+SELECT p.id, i.id, 0.05 FROM productos p, insumos i
+WHERE p.nombre = 'Copa Tropical' AND i.nombre = 'Piña';
+
+INSERT OR IGNORE INTO recetas (producto_id, insumo_id, cantidad)
+SELECT p.id, i.id, 0.05 FROM productos p, insumos i
+WHERE p.nombre = 'Copa Tropical' AND i.nombre = 'Papaya';
+
+INSERT OR IGNORE INTO recetas (producto_id, insumo_id, cantidad)
+SELECT p.id, i.id, 0.05 FROM productos p, insumos i
+WHERE p.nombre = 'Copa Tropical' AND i.nombre = 'Crema de leche';
+
+-- COPA AMOR
+INSERT OR IGNORE INTO recetas (producto_id, insumo_id, cantidad)
+SELECT p.id, i.id, 0.20 FROM productos p, insumos i
+WHERE p.nombre = 'Copa Amor' AND i.nombre = 'Helado';
+
+INSERT OR IGNORE INTO recetas (producto_id, insumo_id, cantidad)
+SELECT p.id, i.id, 0.05 FROM productos p, insumos i
+WHERE p.nombre = 'Copa Amor' AND i.nombre = 'Fresas';
+
+INSERT OR IGNORE INTO recetas (producto_id, insumo_id, cantidad)
+SELECT p.id, i.id, 0.02 FROM productos p, insumos i
+WHERE p.nombre = 'Copa Amor' AND i.nombre = 'Chocolate';
+
+-- COPA MIX
+INSERT OR IGNORE INTO recetas (producto_id, insumo_id, cantidad)
+SELECT p.id, i.id, 0.20 FROM productos p, insumos i
+WHERE p.nombre = 'Copa Mix' AND i.nombre = 'Helado';
+
+INSERT OR IGNORE INTO recetas (producto_id, insumo_id, cantidad)
+SELECT p.id, i.id, 0.10 FROM productos p, insumos i
+WHERE p.nombre = 'Copa Mix' AND i.nombre = 'Galletas';
+
+INSERT OR IGNORE INTO recetas (producto_id, insumo_id, cantidad)
+SELECT p.id, i.id, 0.02 FROM productos p, insumos i
+WHERE p.nombre = 'Copa Mix' AND i.nombre = 'Chocolate';
+
+-- COPA PAYASO
+INSERT OR IGNORE INTO recetas (producto_id, insumo_id, cantidad)
+SELECT p.id, i.id, 0.15 FROM productos p, insumos i
+WHERE p.nombre = 'Copa Payaso' AND i.nombre = 'Helado';
+
+INSERT OR IGNORE INTO recetas (producto_id, insumo_id, cantidad)
+SELECT p.id, i.id, 0.10 FROM productos p, insumos i
+WHERE p.nombre = 'Copa Payaso' AND i.nombre = 'Galletas';
+
+INSERT OR IGNORE INTO recetas (producto_id, insumo_id, cantidad)
+SELECT p.id, i.id, 0.02 FROM productos p, insumos i
+WHERE p.nombre = 'Copa Payaso' AND i.nombre = 'Granola';
+
+-- BANANA SPLIT
+INSERT OR IGNORE INTO recetas (producto_id, insumo_id, cantidad)
+SELECT p.id, i.id, 0.25 FROM productos p, insumos i
+WHERE p.nombre = 'Banana Split' AND i.nombre = 'Helado';
+
+INSERT OR IGNORE INTO recetas (producto_id, insumo_id, cantidad)
+SELECT p.id, i.id, 0.15 FROM productos p, insumos i
+WHERE p.nombre = 'Banana Split' AND i.nombre = 'Bananas';
+
+INSERT OR IGNORE INTO recetas (producto_id, insumo_id, cantidad)
+SELECT p.id, i.id, 0.05 FROM productos p, insumos i
+WHERE p.nombre = 'Banana Split' AND i.nombre = 'Crema de leche';
+
+INSERT OR IGNORE INTO recetas (producto_id, insumo_id, cantidad)
+SELECT p.id, i.id, 0.03 FROM productos p, insumos i
+WHERE p.nombre = 'Banana Split' AND i.nombre = 'Chocolate';
+
+-- FRESAS CON CREMA
+INSERT OR IGNORE INTO recetas (producto_id, insumo_id, cantidad)
+SELECT p.id, i.id, 0.15 FROM productos p, insumos i
+WHERE p.nombre = 'Fresas con Crema' AND i.nombre = 'Fresas';
+
+INSERT OR IGNORE INTO recetas (producto_id, insumo_id, cantidad)
+SELECT p.id, i.id, 0.10 FROM productos p, insumos i
+WHERE p.nombre = 'Fresas con Crema' AND i.nombre = 'Crema de leche';
+
+-- DURAZNOS CON CREMA
+INSERT OR IGNORE INTO recetas (producto_id, insumo_id, cantidad)
+SELECT p.id, i.id, 0.15 FROM productos p, insumos i
+WHERE p.nombre = 'Duraznos con Crema' AND i.nombre = 'Duraznos';
+
+INSERT OR IGNORE INTO recetas (producto_id, insumo_id, cantidad)
+SELECT p.id, i.id, 0.10 FROM productos p, insumos i
+WHERE p.nombre = 'Duraznos con Crema' AND i.nombre = 'Crema de leche';
+
+-- ENSALADA DE FRUTAS
+INSERT OR IGNORE INTO recetas (producto_id, insumo_id, cantidad)
+SELECT p.id, i.id, 0.04 FROM productos p, insumos i
+WHERE p.nombre = 'Ensalada de Frutas' AND i.nombre = 'Fresas';
+
+INSERT OR IGNORE INTO recetas (producto_id, insumo_id, cantidad)
+SELECT p.id, i.id, 0.04 FROM productos p, insumos i
+WHERE p.nombre = 'Ensalada de Frutas' AND i.nombre = 'Bananas';
+
+INSERT OR IGNORE INTO recetas (producto_id, insumo_id, cantidad)
+SELECT p.id, i.id, 0.04 FROM productos p, insumos i
+WHERE p.nombre = 'Ensalada de Frutas' AND i.nombre = 'Piña';
+
+INSERT OR IGNORE INTO recetas (producto_id, insumo_id, cantidad)
+SELECT p.id, i.id, 0.04 FROM productos p, insumos i
+WHERE p.nombre = 'Ensalada de Frutas' AND i.nombre = 'Papaya';
+
+INSERT OR IGNORE INTO recetas (producto_id, insumo_id, cantidad)
+SELECT p.id, i.id, 0.04 FROM productos p, insumos i
+WHERE p.nombre = 'Ensalada de Frutas' AND i.nombre = 'Manzanas';
+
+-- COPA FRISKY
+INSERT OR IGNORE INTO recetas (producto_id, insumo_id, cantidad)
+SELECT p.id, i.id, 0.20 FROM productos p, insumos i
+WHERE p.nombre = 'Copa Frisky' AND i.nombre = 'Helado';
+
+INSERT OR IGNORE INTO recetas (producto_id, insumo_id, cantidad)
+SELECT p.id, i.id, 0.10 FROM productos p, insumos i
+WHERE p.nombre = 'Copa Frisky' AND i.nombre = 'Galletas';
+
+INSERT OR IGNORE INTO recetas (producto_id, insumo_id, cantidad)
+SELECT p.id, i.id, 0.03 FROM productos p, insumos i
+WHERE p.nombre = 'Copa Frisky' AND i.nombre = 'Chocolate';
+
+-- FROZEN DE SABORES
+INSERT OR IGNORE INTO recetas (producto_id, insumo_id, cantidad)
+SELECT p.id, i.id, 0.15 FROM productos p, insumos i
+WHERE p.nombre = 'Frozen de Sabores' AND i.nombre = 'Leche';
+
+INSERT OR IGNORE INTO recetas (producto_id, insumo_id, cantidad)
+SELECT p.id, i.id, 0.02 FROM productos p, insumos i
+WHERE p.nombre = 'Frozen de Sabores' AND i.nombre = 'Azúcar';
+
+-- GRANIZADO DE SABORES
+INSERT OR IGNORE INTO recetas (producto_id, insumo_id, cantidad)
+SELECT p.id, i.id, 0.03 FROM productos p, insumos i
+WHERE p.nombre = 'Granizado de Sabores' AND i.nombre = 'Azúcar';
+
+INSERT OR IGNORE INTO recetas (producto_id, insumo_id, cantidad)
+SELECT p.id, i.id, 0.05 FROM productos p, insumos i
+WHERE p.nombre = 'Granizado de Sabores' AND i.nombre = 'Fresas';
+
+-- GRANIZADO NATURAL
+INSERT OR IGNORE INTO recetas (producto_id, insumo_id, cantidad)
+SELECT p.id, i.id, 0.02 FROM productos p, insumos i
+WHERE p.nombre = 'Granizado Natural' AND i.nombre = 'Azúcar';
+
+INSERT OR IGNORE INTO recetas (producto_id, insumo_id, cantidad)
+SELECT p.id, i.id, 0.05 FROM productos p, insumos i
+WHERE p.nombre = 'Granizado Natural' AND i.nombre = 'Piña';
+
+-- HELADO DE PALO
+INSERT OR IGNORE INTO recetas (producto_id, insumo_id, cantidad)
+SELECT p.id, i.id, 0.10 FROM productos p, insumos i
+WHERE p.nombre = 'Helado de Palo' AND i.nombre = 'Helado';
+
+INSERT OR IGNORE INTO recetas (producto_id, insumo_id, cantidad)
+SELECT p.id, i.id, 0.02 FROM productos p, insumos i
+WHERE p.nombre = 'Helado de Palo' AND i.nombre = 'Chocolate';
+
+-- SÁNDUCHES
+INSERT OR IGNORE INTO recetas (producto_id, insumo_id, cantidad)
+SELECT p.id, i.id, 2 FROM productos p, insumos i
+WHERE p.nombre = 'Sánduches' AND i.nombre = 'Pan';
+
+INSERT OR IGNORE INTO recetas (producto_id, insumo_id, cantidad)
+SELECT p.id, i.id, 0.05 FROM productos p, insumos i
+WHERE p.nombre = 'Sánduches' AND i.nombre = 'Jamón';
+
+INSERT OR IGNORE INTO recetas (producto_id, insumo_id, cantidad)
+SELECT p.id, i.id, 0.05 FROM productos p, insumos i
+WHERE p.nombre = 'Sánduches' AND i.nombre = 'Queso';
+
+-- CREPES
+INSERT OR IGNORE INTO recetas (producto_id, insumo_id, cantidad)
+SELECT p.id, i.id, 0.08 FROM productos p, insumos i
+WHERE p.nombre = 'Crepes' AND i.nombre = 'Harina';
+
+INSERT OR IGNORE INTO recetas (producto_id, insumo_id, cantidad)
+SELECT p.id, i.id, 1 FROM productos p, insumos i
+WHERE p.nombre = 'Crepes' AND i.nombre = 'Huevos';
+
+INSERT OR IGNORE INTO recetas (producto_id, insumo_id, cantidad)
+SELECT p.id, i.id, 0.10 FROM productos p, insumos i
+WHERE p.nombre = 'Crepes' AND i.nombre = 'Leche';
+
+INSERT OR IGNORE INTO recetas (producto_id, insumo_id, cantidad)
+SELECT p.id, i.id, 0.02 FROM productos p, insumos i
+WHERE p.nombre = 'Crepes' AND i.nombre = 'Azúcar';
+
+-- WAFFLES
+INSERT OR IGNORE INTO recetas (producto_id, insumo_id, cantidad)
+SELECT p.id, i.id, 0.10 FROM productos p, insumos i
+WHERE p.nombre = 'Waffles' AND i.nombre = 'Harina';
+
+INSERT OR IGNORE INTO recetas (producto_id, insumo_id, cantidad)
+SELECT p.id, i.id, 1 FROM productos p, insumos i
+WHERE p.nombre = 'Waffles' AND i.nombre = 'Huevos';
+
+INSERT OR IGNORE INTO recetas (producto_id, insumo_id, cantidad)
+SELECT p.id, i.id, 0.10 FROM productos p, insumos i
+WHERE p.nombre = 'Waffles' AND i.nombre = 'Leche';
+
+-- DESAYUNO
+INSERT OR IGNORE INTO recetas (producto_id, insumo_id, cantidad)
+SELECT p.id, i.id, 2 FROM productos p, insumos i
+WHERE p.nombre = 'Desayuno' AND i.nombre = 'Pan';
+
+INSERT OR IGNORE INTO recetas (producto_id, insumo_id, cantidad)
+SELECT p.id, i.id, 2 FROM productos p, insumos i
+WHERE p.nombre = 'Desayuno' AND i.nombre = 'Huevos';
+
+INSERT OR IGNORE INTO recetas (producto_id, insumo_id, cantidad)
+SELECT p.id, i.id, 0.05 FROM productos p, insumos i
+WHERE p.nombre = 'Desayuno' AND i.nombre = 'Queso';
+
+INSERT OR IGNORE INTO recetas (producto_id, insumo_id, cantidad)
+SELECT p.id, i.id, 0.05 FROM productos p, insumos i
+WHERE p.nombre = 'Desayuno' AND i.nombre = 'Jamón';
+
+INSERT OR IGNORE INTO recetas (producto_id, insumo_id, cantidad)
+SELECT p.id, i.id, 0.01 FROM productos p, insumos i
+WHERE p.nombre = 'Desayuno' AND i.nombre = 'Café';
+
+-- AFFOGATO
+INSERT OR IGNORE INTO recetas (producto_id, insumo_id, cantidad)
+SELECT p.id, i.id, 0.01 FROM productos p, insumos i
+WHERE p.nombre = 'Affogato' AND i.nombre = 'Café';
+
+INSERT OR IGNORE INTO recetas (producto_id, insumo_id, cantidad)
+SELECT p.id, i.id, 0.10 FROM productos p, insumos i
+WHERE p.nombre = 'Affogato' AND i.nombre = 'Helado';
+
+-- LATTE FRÍO
+INSERT OR IGNORE INTO recetas (producto_id, insumo_id, cantidad)
+SELECT p.id, i.id, 0.015 FROM productos p, insumos i
+WHERE p.nombre = 'Latte Frío' AND i.nombre = 'Café';
+
+INSERT OR IGNORE INTO recetas (producto_id, insumo_id, cantidad)
+SELECT p.id, i.id, 0.20 FROM productos p, insumos i
+WHERE p.nombre = 'Latte Frío' AND i.nombre = 'Leche';
