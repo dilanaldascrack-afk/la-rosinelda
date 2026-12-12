@@ -123,3 +123,33 @@ INSERT INTO productos (nombre, descripcion, precio_centavos, categoria_id, image
 SELECT 'Latte Frío', 'Bebida de café fría', 250, id, '/imagenes/20Late-Frio.jpg'
 FROM categorias WHERE nombre = 'Bebidas'
 AND NOT EXISTS (SELECT 1 FROM productos WHERE nombre = 'Latte Frío');
+
+-- =========================================
+-- 4. INSUMOS INICIALES
+-- =========================================
+
+INSERT OR IGNORE INTO insumos (nombre, unidad)
+VALUES
+    ('Helado', 'litros'),
+    ('Leche', 'litros'),
+    ('Crema de leche', 'litros'),
+    ('Fresas', 'kilogramos'),
+    ('Duraznos', 'kilogramos'),
+    ('Bananas', 'kilogramos'),
+    ('Piña', 'kilogramos'),
+    ('Papaya', 'kilogramos'),
+    ('Manzanas', 'kilogramos'),
+    ('Uvas', 'kilogramos'),
+    ('Chocolate', 'kilogramos'),
+    ('Galletas', 'paquetes'),
+    ('Barquillos', 'unidades'),
+    ('Azúcar', 'kilogramos'),
+    ('Café', 'kilogramos'),
+    ('Harina', 'kilogramos'),
+    ('Huevos', 'unidades'),
+    ('Jamón', 'kilogramos'),
+    ('Queso', 'kilogramos'),
+    ('Pan', 'unidades'),
+    ('Granola', 'kilogramos'),
+    ('Vasos', 'unidades'),
+    ('Cucharas', 'unidades');
