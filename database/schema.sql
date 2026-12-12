@@ -139,3 +139,33 @@ CREATE TABLE IF NOT EXISTS detalle_ventas (
 -- INDICE
 CREATE INDEX IF NOT EXISTS idx_detalle_venta
 ON detalle_ventas(venta_id);
+
+
+-- =========================================
+-- MODULO DE PAGOS
+-- =========================================
+
+-- 10. PAGOS
+CREATE TABLE IF NOT EXISTS pagos (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    venta_id INTEGER NOT NULL,
+    metodo TEXT NOT NULL CHECK (
+        metodo IN ('efectivo', 'tarjeta', 'transferencia')
+    ),
+    estado TEXT NOT NULL DEFAULT 'pendiente' CHECK (
+        estado IN ('pendiente', 'aprobado', 'rechazado')
+    ),
+    monto_centavos INTEGER NOT NULL CHECK (monto_centavos > 0),
+    cambio_centavos INTEGER NOT NULL DEFAULT 0
+        CHECK (cambio_centavos >= 0),
+    referencia TEXT,
+    creado_en TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    FOREIGN KEY (venta_id) REFERENCES ventas(id)
+);
+
+-- INDICES
+CREATE INDEX IF NOT EXISTS idx_pagos_venta
+ON pagos(venta_id);
+
+CREATE INDEX IF NOT EXISTS idx_pagos_estado
+ON pagos(estado);
