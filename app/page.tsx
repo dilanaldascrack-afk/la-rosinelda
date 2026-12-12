@@ -72,24 +72,61 @@ export default function Home() {
       </section>
 
       {/* PRODUCTOS */}
-      <section
-        id="productos"
-        className="bg-[#7DCBE3]/20 px-6 py-20 text-center"
-      >
-        <h2 className="mb-5 text-3xl font-extrabold text-[#61340E]">
-          Nuestros productos
-        </h2>
+      <section id="productos" className="bg-white px-6 py-20">
+        <div className="mx-auto max-w-7xl">
+          <div className="mb-12 text-center">
+            <h2 className="text-4xl font-bold text-[#61340E]">
+              Nuestro catálogo
+            </h2>
+            <p className="mt-3 text-lg text-[#875C38]">
+              Descubre las delicias que tenemos para ti.
+            </p>
+          </div>
 
-        <p className="text-[#875C38]">
-          Muy pronto podrás descubrir nuestro catálogo de sabores.
-        </p>
+          <div className="grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-4">
+            {[
+              ["Copa Rosinelda", "01copa-roisnelda.jpg"],
+              ["Copa Tropical", "02copa-tropical.jpg"],
+              ["Copa Amor", "03copa-amor.jpg"],
+              ["Copa Mix", "04copa-mix.jpg"],
+              ["Copa Payaso", "05copa-payaso.jpg"],
+              ["Banana Split", "06banana-split.jpg"],
+              ["Fresas con crema", "07fresas-con-crema.jpg"],
+              ["Duraznos con crema", "08duraznos-con-crema.jpg"],
+              ["Ensalada de frutas", "09ensalada-de-frutas.jpg"],
+              ["Copa Frisky", "10copa-frisky.jpg"],
+              ["Frozen de sabores", "11frozen-de-sabores.jpg"],
+              ["Granizado de sabores", "12Granizados-de-sabores.jpg"],
+              ["Granizado natural", "13Granizado-Natural.jpg"],
+              ["Helados de palo", "14Helados-de-palo.jpg"],
+              ["Sánduches", "15Sanduches.jpg"],
+              ["Crepes", "16Crepes.jpg"],
+              ["Waffles", "17Waffles.jpg"],
+              ["Desayuno", "18Desayuno.jpg"],
+              ["Afogato", "19Afogato.jpg"],
+              ["Late frío", "20Late-Frio.jpg"],
+            ].map(([nombre, imagen]) => (
+              <div
+                key={imagen}
+                className="overflow-hidden rounded-2xl border border-[#D9C090] bg-white shadow-md transition hover:-translate-y-1 hover:shadow-xl"
+              >
+                <div className="relative h-56 w-full">
+                  <Image
+                    src={`/imagenes/${imagen}`}
+                    alt={nombre}
+                    fill
+                    className="object-cover"
+                  />
+                </div>
 
-        <div className="mx-auto mt-8 max-w-sm rounded-2xl bg-white p-8 shadow-sm">
-          <ShoppingBag size={42} className="mx-auto text-[#BB1F34]" />
-
-          <p className="mt-4 font-bold text-[#61340E]">
-            Próximamente nuestro catálogo
-          </p>
+                <div className="p-4 text-center">
+                  <h3 className="text-lg font-bold text-[#61340E]">
+                    {nombre}
+                  </h3>
+                </div>
+              </div>
+            ))}
+          </div>
         </div>
       </section>
 
