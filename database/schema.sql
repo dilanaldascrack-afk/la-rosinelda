@@ -192,3 +192,21 @@ CREATE TABLE IF NOT EXISTS facturas (
 -- INDICE
 CREATE INDEX IF NOT EXISTS idx_facturas_fecha
 ON facturas(creado_en);
+
+
+-- =========================================
+-- MODULO DE CONFIGURACION
+-- =========================================
+
+-- 12. CONFIGURACION
+CREATE TABLE IF NOT EXISTS configuracion (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    clave TEXT NOT NULL UNIQUE,
+    valor TEXT NOT NULL,
+    descripcion TEXT,
+    actualizado_en TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP
+);
+
+-- VALOR INICIAL DEL IVA: 15%
+INSERT OR IGNORE INTO configuracion (clave, valor, descripcion)
+VALUES ('iva_porcentaje', '15', 'Porcentaje de IVA aplicado a las ventas');
