@@ -477,3 +477,25 @@ WHERE p.nombre = 'Latte Frío' AND i.nombre = 'Café';
 INSERT OR IGNORE INTO recetas (producto_id, insumo_id, cantidad)
 SELECT p.id, i.id, 0.20 FROM productos p, insumos i
 WHERE p.nombre = 'Latte Frío' AND i.nombre = 'Leche';
+
+-- =========================================
+-- 7. USUARIOS DE DEMOSTRACION
+-- =========================================
+
+INSERT OR IGNORE INTO usuarios
+(nombre, correo, password_hash, rol, activo)
+VALUES
+(
+    'Administrador',
+    'admin@rosinelda.demo',
+    '$2b$10$w9brana2ZOndPReIdCzvXufd4fDE7458DpEeg8Vb.1g4CRjmovLkm',
+    'admin',
+    1
+),
+(
+    'Cajero',
+    'cajero@rosinelda.demo',
+    '$2b$10$3Hywaee2rXZoV/zBfNoCG.IoQ8k/GUm1FBT9hW8fAkyHNUno0ppF2',
+    'cajero',
+    1
+);
