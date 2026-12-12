@@ -169,3 +169,26 @@ ON pagos(venta_id);
 
 CREATE INDEX IF NOT EXISTS idx_pagos_estado
 ON pagos(estado);
+
+
+-- =========================================
+-- MODULO DE FACTURACION
+-- =========================================
+
+-- 11. FACTURAS
+CREATE TABLE IF NOT EXISTS facturas (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    venta_id INTEGER NOT NULL UNIQUE,
+    numero TEXT NOT NULL UNIQUE,
+    nombre_cliente TEXT NOT NULL DEFAULT 'CONSUMIDOR FINAL',
+    identificacion TEXT,
+    estado TEXT NOT NULL DEFAULT 'activa'
+        CHECK (estado IN ('activa', 'anulada')),
+    motivo_anulacion TEXT,
+    creado_en TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    FOREIGN KEY (venta_id) REFERENCES ventas(id)
+);
+
+-- INDICE
+CREATE INDEX IF NOT EXISTS idx_facturas_fecha
+ON facturas(creado_en);
