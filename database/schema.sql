@@ -86,3 +86,56 @@ CREATE TABLE IF NOT EXISTS movimientos_inventario (
 
 CREATE INDEX IF NOT EXISTS idx_movimientos_insumo
 ON movimientos_inventario(insumo_id);
+
+-- =========================================
+-- MODULO DE VENTAS
+-- =========================================
+
+-- 8. VENTAS
+CREATE TABLE IF NOT EXISTS ventas (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    usuario_id INTEGER NOT NULL,
+    subtotal_centavos INTEGER NOT NULL DEFAULT 0,
+    descuento_centavos INTEGER NOT NULL DEFAULT 0,
+    iva_porcentaje INTEGER NOT NULL DEFAULT 1500,
+    iva_centavos INTEGER NOT NULL DEFAULT 0,
+    total_centavos INTEGER NOT NULL DEFAULT 0,
+    estado TEXT NOT NULL DEFAULT 'completada'
+        CHECK (estado IN ('completada', 'anulada')),
+    motivo_anulacion TEXT,
+    creado_en TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    FOREIGN KEY (usuario_id) REFERENCES usuarios(id),
+    CHECK (subtotal_centavos >= 0),
+    CHECK (descuento_centavos >= 0),
+    CHECK (iva_centavos >= 0),
+    CHECK (total_centavos >= 0)
+);
+
+CREATE INDEX IF NOT EXISTS idx_ventas_usuario
+ON ventas(usuario_id);
+
+CREATE INDEX IF NOT EXISTS idx_ventas_fecha
+ON ventas(creado_en);
+
+-- =========================================
+-- DETALLE DE VENTAS
+-- =========================================
+
+-- 9. DETALLE_VENTAS
+CREATE TABLE IF NOT EXISTS detalle_ventas (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    venta_id INTEGER NOT NULL,
+    producto_id INTEGER NOT NULL,
+    nombre_producto TEXT NOT NULL,
+    cantidad INTEGER NOT NULL CHECK (cantidad > 0),
+    precio_unitario_centavos INTEGER NOT NULL
+        CHECK (precio_unitario_centavos >= 0),
+    subtotal_centavos INTEGER NOT NULL
+        CHECK (subtotal_centavos >= 0),
+    FOREIGN KEY (venta_id) REFERENCES ventas(id),
+    FOREIGN KEY (producto_id) REFERENCES productos(id)
+);
+
+-- INDICE
+CREATE INDEX IF NOT EXISTS idx_detalle_venta
+ON detalle_ventas(venta_id);
