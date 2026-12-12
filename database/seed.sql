@@ -153,3 +153,63 @@ VALUES
     ('Granola', 'kilogramos'),
     ('Vasos', 'unidades'),
     ('Cucharas', 'unidades');
+
+    -- =========================================
+-- 5. INVENTARIO INICIAL
+-- =========================================
+
+INSERT OR IGNORE INTO inventario
+    (insumo_id, cantidad_actual, cantidad_minima)
+
+SELECT id,
+    CASE nombre
+        WHEN 'Helado' THEN 20
+        WHEN 'Leche' THEN 15
+        WHEN 'Crema de leche' THEN 10
+        WHEN 'Fresas' THEN 8
+        WHEN 'Duraznos' THEN 8
+        WHEN 'Bananas' THEN 10
+        WHEN 'Piña' THEN 8
+        WHEN 'Papaya' THEN 8
+        WHEN 'Manzanas' THEN 8
+        WHEN 'Uvas' THEN 5
+        WHEN 'Chocolate' THEN 5
+        WHEN 'Galletas' THEN 30
+        WHEN 'Barquillos' THEN 100
+        WHEN 'Azúcar' THEN 10
+        WHEN 'Café' THEN 3
+        WHEN 'Harina' THEN 10
+        WHEN 'Huevos' THEN 60
+        WHEN 'Jamón' THEN 5
+        WHEN 'Queso' THEN 5
+        WHEN 'Pan' THEN 50
+        WHEN 'Granola' THEN 5
+        WHEN 'Vasos' THEN 100
+        WHEN 'Cucharas' THEN 100
+    END,
+    CASE nombre
+        WHEN 'Helado' THEN 5
+        WHEN 'Leche' THEN 3
+        WHEN 'Crema de leche' THEN 2
+        WHEN 'Fresas' THEN 2
+        WHEN 'Duraznos' THEN 2
+        WHEN 'Bananas' THEN 2
+        WHEN 'Piña' THEN 2
+        WHEN 'Papaya' THEN 2
+        WHEN 'Manzanas' THEN 2
+        WHEN 'Uvas' THEN 1
+        WHEN 'Chocolate' THEN 1
+        WHEN 'Galletas' THEN 10
+        WHEN 'Barquillos' THEN 20
+        WHEN 'Azúcar' THEN 2
+        WHEN 'Café' THEN 1
+        WHEN 'Harina' THEN 2
+        WHEN 'Huevos' THEN 12
+        WHEN 'Jamón' THEN 1
+        WHEN 'Queso' THEN 1
+        WHEN 'Pan' THEN 10
+        WHEN 'Granola' THEN 1
+        WHEN 'Vasos' THEN 20
+        WHEN 'Cucharas' THEN 20
+    END
+FROM insumos;
