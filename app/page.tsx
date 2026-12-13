@@ -1,13 +1,28 @@
 
 import Image from "next/image";
-import { ShoppingBag, Menu } from "lucide-react";
+import { db } from "@/lib/db";
 
-export default function Home() {
+export default async function Home() {
+  const resultado = await db.execute(`
+    SELECT id, nombre, descripcion, precio_centavos, imagen
+    FROM productos
+    WHERE activo = 1
+    ORDER BY id ASC
+  `);
+
+  const productos = resultado.rows.map((producto) => ({
+    id: Number(producto.id),
+    nombre: String(producto.nombre),
+    descripcion: String(producto.descripcion ?? ""),
+    precio: (Number(producto.precio_centavos) / 100).toFixed(2),
+    imagen: String(producto.imagen),
+  }));
+
   return (
     <main className="min-h-screen bg-white">
 
       {/* ENCABEZADO */}
-      <header className="flex items-center justify-between px-8 py-4 border-b border-[#D9C090]">
+      <header className="flex items-center justify-between border-b border-[#D9C090] px-8 py-4">
         <Image
           src="/logo.svg"
           alt="La Rosinelda"
@@ -17,7 +32,7 @@ export default function Home() {
           className="h-28 w-auto object-contain"
         />
 
-        <nav className="hidden md:flex items-center gap-8 font-semibold text-[#61340E]">
+        <nav className="hidden items-center gap-8 font-semibold text-[#61340E] md:flex">
           <a href="#inicio">Inicio</a>
           <a href="#nosotros">Nosotros</a>
           <a href="#productos">Productos</a>
@@ -26,9 +41,8 @@ export default function Home() {
 
         <a
           href="/admin"
-          className="flex items-center gap-2 rounded-xl bg-[#BB1F34] px-5 py-3 font-bold text-white"
+          className="rounded-xl bg-[#BB1F34] px-5 py-3 font-bold text-white"
         >
-          <ShoppingBag size={19} />
           Administración
         </a>
       </header>
@@ -71,49 +85,29 @@ export default function Home() {
         </p>
       </section>
 
-      {/* PRODUCTOS */}
+      {/* PRODUCTOS DESDE TURSO */}
       <section id="productos" className="bg-white px-6 py-20">
         <div className="mx-auto max-w-7xl">
           <div className="mb-12 text-center">
             <h2 className="text-4xl font-bold text-[#61340E]">
               Nuestro catálogo
             </h2>
+
             <p className="mt-3 text-lg text-[#875C38]">
               Descubre las delicias que tenemos para ti.
             </p>
           </div>
 
           <div className="grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-4">
-            {[
-              ["Copa Rosinelda", "01copa-roisnelda.jpg"],
-              ["Copa Tropical", "02copa-tropical.jpg"],
-              ["Copa Amor", "03copa-amor.jpg"],
-              ["Copa Mix", "04copa-mix.jpg"],
-              ["Copa Payaso", "05copa-payaso.jpg"],
-              ["Banana Split", "06banana-split.jpg"],
-              ["Fresas con crema", "07fresas-con-crema.jpg"],
-              ["Duraznos con crema", "08duraznos-con-crema.jpg"],
-              ["Ensalada de frutas", "09ensalada-de-frutas.jpg"],
-              ["Copa Frisky", "10copa-frisky.jpg"],
-              ["Frozen de sabores", "11frozen-de-sabores.jpg"],
-              ["Granizado de sabores", "12Granizados-de-sabores.jpg"],
-              ["Granizado natural", "13Granizado-Natural.jpg"],
-              ["Helados de palo", "14Helados-de-palo.jpg"],
-              ["Sánduches", "15Sanduches.jpg"],
-              ["Crepes", "16Crepes.jpg"],
-              ["Waffles", "17Waffles.jpg"],
-              ["Desayuno", "18Desayuno.jpg"],
-              ["Afogato", "19Afogato.jpg"],
-              ["Late frío", "20Late-Frio.jpg"],
-            ].map(([nombre, imagen]) => (
+            {productos.map((producto) => (
               <div
-                key={imagen}
+                key={producto.id}
                 className="overflow-hidden rounded-2xl border border-[#D9C090] bg-white shadow-md transition hover:-translate-y-1 hover:shadow-xl"
               >
                 <div className="relative h-56 w-full">
                   <Image
-                    src={`/imagenes/${imagen}`}
-                    alt={nombre}
+                    src={producto.imagen}
+                    alt={producto.nombre}
                     fill
                     className="object-cover"
                   />
@@ -121,8 +115,16 @@ export default function Home() {
 
                 <div className="p-4 text-center">
                   <h3 className="text-lg font-bold text-[#61340E]">
-                    {nombre}
+                    {producto.nombre}
                   </h3>
+
+                  <p className="mt-2 text-sm text-[#875C38]">
+                    {producto.descripcion}
+                  </p>
+
+                  <p className="mt-3 text-xl font-extrabold text-[#BB1F34]">
+                    ${producto.precio}
+                  </p>
                 </div>
               </div>
             ))}
