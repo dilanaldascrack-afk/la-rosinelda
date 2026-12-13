@@ -80,7 +80,7 @@ FROM categorias WHERE nombre = 'Bebidas'
 AND NOT EXISTS (SELECT 1 FROM productos WHERE nombre = 'Frozen de Sabores');
 
 INSERT INTO productos (nombre, descripcion, precio_centavos, categoria_id, imagen)
-SELECT 'Granizado de Sabores', 'Granizado de diferentes sabores', 200, id, '/imagenes/12Granizado-de-sabores.jpg'
+SELECT 'Granizado de Sabores', 'Granizado de diferentes sabores', 200, id, '/imagenes/12Granizados-de-Sabores.jpg'
 FROM categorias WHERE nombre = 'Bebidas'
 AND NOT EXISTS (SELECT 1 FROM productos WHERE nombre = 'Granizado de Sabores');
 
@@ -499,3 +499,37 @@ VALUES
     'cajero',
     1
 );
+
+-- =========================================
+-- 8. SABORES, CONOS Y TOPPINGS
+-- =========================================
+
+-- SABORES
+INSERT OR IGNORE INTO productos
+(nombre, descripcion, precio_centavos, categoria_id, imagen, activo)
+VALUES
+('Vainilla', 'Helado de sabor vainilla', 100, 1, '/imagenes/sabor-vainilla.jpg', 1),
+('Chocolate', 'Helado de sabor chocolate', 100, 1, '/imagenes/sabor-chocolate.jpg', 1),
+('Fresa', 'Helado de sabor fresa', 100, 1, '/imagenes/sabor-fresa.jpg', 1),
+('Mora', 'Helado de sabor mora', 100, 1, '/imagenes/sabor-mora.jpg', 1),
+('Oreo', 'Helado de sabor Oreo', 125, 1, '/imagenes/sabor-oreo.jpg', 1),
+('Chicle', 'Helado de sabor chicle', 100, 1, '/imagenes/sabor-chicle.jpg', 1);
+
+-- CONOS
+INSERT OR IGNORE INTO productos
+(nombre, descripcion, precio_centavos, categoria_id, imagen, activo)
+VALUES
+('Cono sencillo', 'Cono tradicional para helado', 100, 2, '/imagenes/cono-sencillo.jpg', 1),
+('Cono de chocolate', 'Cono cubierto de chocolate', 150, 2, '/imagenes/cono-chocolate.jpg', 1),
+('Cono doble', 'Cono para dos porciones de helado', 200, 2, '/imagenes/cono-doble.jpg', 1);
+
+-- TOPPINGS
+INSERT OR IGNORE INTO productos
+(nombre, descripcion, precio_centavos, categoria_id, imagen, activo)
+VALUES
+('Chispas de chocolate', 'Decoración de chocolate', 50, 4, '/imagenes/topping-chispas.jpg', 1),
+('Gomitas', 'Gomitas dulces para helado', 50, 4, '/imagenes/topping-gomitas.jpg', 1),
+('Maní', 'Maní triturado', 50, 4, '/imagenes/topping-mani.jpg', 1),
+('Galleta Oreo', 'Trozos de galleta Oreo', 75, 4, '/imagenes/topping-oreo.jpg', 1),
+('Salsa de chocolate', 'Salsa dulce de chocolate', 50, 4, '/imagenes/topping-salsa.jpg', 1),
+('Crema chantilly', 'Crema chantilly para decorar', 75, 4, '/imagenes/topping-chantilly.jpg', 1);
