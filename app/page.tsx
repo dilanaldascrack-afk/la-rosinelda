@@ -1,4 +1,5 @@
 
+import ConstructorHelado from "@/components/ConstructorHelado";
 import Image from "next/image";
 import { db } from "@/lib/db";
 
@@ -36,6 +37,7 @@ export default async function Home() {
           <a href="#inicio">Inicio</a>
           <a href="#nosotros">Nosotros</a>
           <a href="#productos">Productos</a>
+          <a href="#constructor">Constructor</a>
           <a href="#contacto">Contacto</a>
         </nav>
 
@@ -129,6 +131,13 @@ export default async function Home() {
               </div>
             ))}
           </div>
+        </div>
+      </section>
+
+      {/* CONSTRUCTOR DE HELADOS */}
+      <section id="constructor" className="bg-[#D9C090]/20 px-6 py-20">
+        <div className="mx-auto max-w-7xl">
+          <ConstructorHelado />
         </div>
       </section>
 
